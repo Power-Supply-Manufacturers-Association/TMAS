@@ -1,0 +1,34 @@
+{
+    "inputs": {
+        "designRequirements": {
+            "name": "TO-220 board-level heatsink, natural convection, 1.5 W",
+            "family": "heatsink",
+            "role": "discreteSemiconductor",
+            "allowedTechnologies": [
+                "stamped",
+                "extruded"
+            ],
+            "heatsink": {
+                "maximumThermalResistance": 30,
+                "airVelocity": 0,
+                "packageFit": [
+                    "TO-220"
+                ],
+                "mountingLevel": "boardLevel"
+            }
+        },
+        "operatingPoints": [
+            {
+                "name": "full load, 50 C ambient",
+                "conditions": {
+                    "ambientTemperature": 50,
+                    "cooling": {
+                        "temperature": 50
+                    }
+                },
+                "powerDissipation": 1.5
+            }
+        ]
+    },
+    "thermalManagement": {}
+}

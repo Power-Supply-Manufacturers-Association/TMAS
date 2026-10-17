@@ -1,0 +1,160 @@
+{
+    "inputs": {
+        "designRequirements": {
+            "name": "40 mm 12 V axial fan",
+            "family": "fan",
+            "role": "enclosure"
+        }
+    },
+    "thermalManagement": {
+        "family": "fan",
+        "manufacturerInfo": {
+            "name": "Same Sky",
+            "reference": "CFM-4010-13-22",
+            "series": "CFM-40",
+            "description": "DC axial fan, 40 x 40 x 10.6 mm, 12 Vdc, tachometer and PWM control",
+            "datasheetUrl": "https://www.cuidevices.com/product/resource/cfm-40.pdf",
+            "datasheetInfo": {
+                "part": {
+                    "partNumber": "CFM-4010-13-22",
+                    "series": "CFM-40",
+                    "fanType": "axial",
+                    "bearing": "ball",
+                    "motor": "brushlessDc",
+                    "motorPoles": 4,
+                    "rotation": "counterClockwise"
+                },
+                "electrical": {
+                    "supplyType": "dc",
+                    "voltage": {
+                        "minimum": 6,
+                        "nominal": 12,
+                        "maximum": 13.8
+                    },
+                    "startingVoltage": 6,
+                    "current": {
+                        "nominal": 0.1,
+                        "maximum": 0.13
+                    },
+                    "power": {
+                        "nominal": 1.2,
+                        "maximum": 1.56
+                    },
+                    "insulationResistance": 10000000.0,
+                    "dielectricWithstandVoltage": 500
+                },
+                "performance": {
+                    "speed": {
+                        "minimum": 7470,
+                        "nominal": 8300,
+                        "maximum": 9130
+                    },
+                    "maximumAirflow": 0.00471947,
+                    "maximumStaticPressure": 72.2358,
+                    "pressureVsAirflow": {
+                        "xLabel": "Airflow [m^3/s]",
+                        "xData": [
+                            0.0,
+                            0.000471947,
+                            0.00141584,
+                            0.00235974,
+                            0.00330363,
+                            0.00424753,
+                            0.00471947
+                        ],
+                        "yLabel": "Static pressure [Pa]",
+                        "yData": [
+                            70.6079,
+                            63.1548,
+                            49.7197,
+                            28.6354,
+                            20.692,
+                            8.04145,
+                            0.0
+                        ],
+                        "conditions": {
+                            "voltage": 12
+                        }
+                    },
+                    "acousticNoise": {
+                        "nominal": 35.5,
+                        "maximum": 37.0
+                    },
+                    "acousticNoiseDistance": 1.0
+                },
+                "signals": {
+                    "tachometer": true,
+                    "pwmControl": true,
+                    "lockedRotorProtection": "autoRestart"
+                },
+                "reliability": {
+                    "lifeExpectancy": 70000,
+                    "lifeTemperature": 45,
+                    "lifeCriterion": "notStated"
+                },
+                "thermal": {
+                    "operatingTemperature": {
+                        "minimum": -10,
+                        "maximum": 70
+                    },
+                    "storageTemperature": {
+                        "minimum": -40,
+                        "maximum": 70
+                    }
+                },
+                "mechanical": {
+                    "length": {
+                        "nominal": 0.04
+                    },
+                    "width": {
+                        "nominal": 0.04
+                    },
+                    "height": {
+                        "nominal": 0.0106
+                    },
+                    "weight": 0.0142,
+                    "frameMaterial": "PBT",
+                    "flammabilityRating": "V-0",
+                    "connection": "leadWires",
+                    "leadWireGauge": 28
+                },
+                "provenance": [
+                    {
+                        "source": "manufacturerDatasheet",
+                        "sourceName": "Same Sky CFM-40 series datasheet, rev 1.05, 2024-09-12",
+                        "sourceUrl": "https://www.cuidevices.com/product/resource/cfm-40.pdf",
+                        "retrievedDate": "2026-10-18",
+                        "verification": "valuesReadFromSource",
+                        "verificationDate": "2026-10-18",
+                        "verificationMethod": "12 Vdc model. Speed at 25 C after 10 minutes; airflow at 0 inH2O; static pressure at 0 CFM (0.29 inH2O x 249.0889 Pa); noise at 1 m; insulation resistance min at 500 Vdc frame to positive terminal; dielectric strength 500 Vac 60 Hz 1 minute, 5 mA max; life at 45 C, 15-65% RH, survival criterion not stated. Bearing: specification table says ball bearing, feature list says dual ball bearing",
+                        "fields": [
+                            "part",
+                            "electrical",
+                            "performance.speed",
+                            "performance.maximumAirflow",
+                            "performance.maximumStaticPressure",
+                            "performance.acousticNoise",
+                            "performance.acousticNoiseDistance",
+                            "signals",
+                            "reliability",
+                            "thermal",
+                            "mechanical"
+                        ]
+                    },
+                    {
+                        "source": "manufacturerDatasheet",
+                        "sourceName": "Same Sky CFM-40 series datasheet, rev 1.05, 2024-09-12",
+                        "sourceUrl": "https://www.cuidevices.com/product/resource/cfm-40.pdf",
+                        "retrievedDate": "2026-10-18",
+                        "verification": "valuesReadFromSource",
+                        "verificationDate": "2026-10-18",
+                        "verificationMethod": "P-Q curve read from the performance-curve figure, not tabulated: within +-0.15 mmH2O at 0/1/3/5/7/9/10 CFM (converted x 4.719474e-4 m3/s, x 9.80665 Pa); the figure shows about 7.2 mmH2O at 0 CFM against the table's 0.29 inH2O (7.37 mmH2O)",
+                        "fields": [
+                            "performance.pressureVsAirflow"
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

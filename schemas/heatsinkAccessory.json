@@ -1,0 +1,253 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://psma.com/tmas/heatsinkAccessory.json",
+    "$comment": "SPDX-License-Identifier: MIT",
+    "title": "heatsinkAccessory",
+    "description": "Heatsink mounting hardware family of TMAS: the separately orderable parts that hold a heatsink to a device, a board or a pluggable-module cage, and the tools that fit them. Covers clips (stamped-and-formed or wire-formed spring clips, pluggable-cage heatsink clips), hooks, push pins, screws, base supports, mounting kits (screws, insulators, washers sold as one order code) and installation tools (press-in / extraction). These parts carry no thermal rating of their own; what matters for selection is what they fit (`part.packageFit`, `part.mountingLevel`, `part.compatibleParts`) and how they are made. Designed from the demand rows that exist (Molex 46548-0001 heatsink hook, 62100-6900 press-in tool for it, 74736-0230 XFP heatsink clip; TE 1367646-1 stamped-and-formed heatsink clip, 3-1542002-5 heatsink assembly clip, 145308-1 heatsink base support, 8-1542009-6 heatsink kit with two screws and a foam insulator).",
+    "$defs": {
+        "manufacturerInfo": {
+            "title": "heatsinkAccessoryManufacturerInfo",
+            "allOf": [
+                {
+                    "$ref": "./utils.json#/$defs/manufacturerInfoBase"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "datasheetInfo": {
+                            "$ref": "#/$defs/datasheetInfo"
+                        }
+                    },
+                    "required": [
+                        "datasheetInfo"
+                    ]
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "datasheetInfo": {
+            "title": "heatsinkAccessoryDatasheetInfo",
+            "description": "Everything read from the accessory's datasheet or product page. Only `part` is required, so a partially sourced record still validates.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "part": {
+                    "$ref": "#/$defs/part"
+                },
+                "thermal": {
+                    "$ref": "#/$defs/thermal"
+                },
+                "mechanical": {
+                    "$ref": "#/$defs/mechanical"
+                },
+                "provenance": {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/provenance"
+                }
+            },
+            "required": [
+                "part"
+            ]
+        },
+        "part": {
+            "title": "heatsinkAccessoryPart",
+            "allOf": [
+                {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/datasheetInfoPartBase"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": {
+                            "$ref": "#/$defs/kind"
+                        },
+                        "construction": {
+                            "$ref": "#/$defs/construction"
+                        },
+                        "mountingLevel": {
+                            "description": "What the heatsink this accessory serves sits on (same vocabulary as heatsink part.mountingLevel), e.g. pluggableModule for an XFP cage heatsink clip.",
+                            "$ref": "./heatsink.json#/$defs/mountingLevel"
+                        },
+                        "packageFit": {
+                            "description": "Package, case or pluggable form-factor codes the accessory is made for, as the source names them (e.g. 'XFP', 'TO-220').",
+                            "$ref": "./utils.json#/$defs/packageFit"
+                        },
+                        "compatibleParts": {
+                            "description": "The heatsinks (or, for a tool, the accessories) this part is made to fit, each named by URI in the PEAS partUri grammar '<catalogue>.ndjson?<key>=<value>' (e.g. 'TAS/data/thermal_management.ndjson?partNumber=1542706-3'). Only parts the source names belong here.",
+                            "type": "array",
+                            "items": {
+                                "$ref": "https://psma.com/peas/utils.json#/$defs/partUri"
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                        },
+                        "toolAction": {
+                            "description": "What an installation tool does. Only an installationTool has one.",
+                            "type": "string",
+                            "enum": [
+                                "pressIn",
+                                "extraction",
+                                "pressInAndExtraction"
+                            ]
+                        },
+                        "kitContents": {
+                            "description": "What a mounting kit contains, item by item, as the source lists it. Only a mountingKit has contents.",
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/$defs/kitItem"
+                            },
+                            "minItems": 1
+                        }
+                    },
+                    "required": [
+                        "kind"
+                    ],
+                    "allOf": [
+                        {
+                            "if": {
+                                "required": [
+                                    "toolAction"
+                                ]
+                            },
+                            "then": {
+                                "properties": {
+                                    "kind": {
+                                        "const": "installationTool"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "if": {
+                                "required": [
+                                    "kitContents"
+                                ]
+                            },
+                            "then": {
+                                "properties": {
+                                    "kind": {
+                                        "const": "mountingKit"
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "kind": {
+            "title": "heatsinkAccessoryKind",
+            "description": "What the accessory is. clip: a spring clip that presses a heatsink onto a device or a pluggable module (stamped-and-formed or wire-formed); hook: a hook that anchors a heatsink clip or spring to the board; pushPin: a spring-loaded push pin through the board; screwOrBolt: a screw or bolt sold on its own for heatsink mounting; baseSupport: a base, standoff or support that carries a heatsink; mountingKit: several mounting items sold under one order code (`kitContents` lists them); installationTool: a tool that presses in or extracts mounting hardware (`toolAction` says which).",
+            "type": "string",
+            "enum": [
+                "clip",
+                "hook",
+                "pushPin",
+                "screwOrBolt",
+                "baseSupport",
+                "mountingKit",
+                "installationTool"
+            ]
+        },
+        "construction": {
+            "title": "heatsinkAccessoryConstruction",
+            "description": "How the accessory is made, when the source says so.",
+            "type": "string",
+            "enum": [
+                "stampedAndFormed",
+                "wireFormed",
+                "moulded",
+                "machined"
+            ]
+        },
+        "kitItem": {
+            "title": "heatsinkAccessoryKitItem",
+            "description": "One kind of item in a mounting kit.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "item": {
+                    "description": "What the item is.",
+                    "type": "string",
+                    "enum": [
+                        "screw",
+                        "nut",
+                        "washer",
+                        "clip",
+                        "pushPin",
+                        "spring",
+                        "standoff",
+                        "insulator",
+                        "thermalPad",
+                        "bracket"
+                    ]
+                },
+                "quantity": {
+                    "description": "How many of this item the kit holds, when the source states it.",
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "material": {
+                    "description": "The item's material as the source names it (e.g. 'foam' for a foam insulator), free text because kit listings use trade names.",
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "required": [
+                "item"
+            ]
+        },
+        "thermal": {
+            "title": "heatsinkAccessoryThermal",
+            "description": "Operating and storage temperature ranges, in degrees Celsius. An accessory has no thermal performance figure.",
+            "allOf": [
+                {
+                    "$ref": "./utils.json#/$defs/thermalBase"
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "mechanical": {
+            "title": "heatsinkAccessoryMechanical",
+            "description": "Body size (PEAS datasheetInfoMechanical, m and kg), material and finish.",
+            "allOf": [
+                {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/datasheetInfoMechanical"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "material": {
+                            "description": "Body material. Use the plain class when the source does not name the alloy or grade.",
+                            "type": "string",
+                            "enum": [
+                                "steel",
+                                "springSteel",
+                                "stainlessSteel",
+                                "berylliumCopper",
+                                "phosphorBronze",
+                                "aluminium",
+                                "brass",
+                                "plastic"
+                            ]
+                        },
+                        "finish": {
+                            "description": "Surface finish.",
+                            "type": "string",
+                            "enum": [
+                                "unfinished",
+                                "tinPlated",
+                                "nickelPlated",
+                                "zincPlated",
+                                "blackOxide",
+                                "passivated",
+                                "painted"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "unevaluatedProperties": false
+        }
+    }
+}

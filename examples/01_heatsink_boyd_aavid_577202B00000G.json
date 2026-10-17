@@ -1,0 +1,130 @@
+{
+    "inputs": {
+        "designRequirements": {
+            "name": "TO-220 board-level heatsink",
+            "family": "heatsink",
+            "role": "discreteSemiconductor"
+        }
+    },
+    "thermalManagement": {
+        "family": "heatsink",
+        "manufacturerInfo": {
+            "name": "Boyd",
+            "reference": "577202B00000G",
+            "family": "Aavid",
+            "series": "5772",
+            "description": "Slim, low cost channel style heat sink with no solderable tabs",
+            "datasheetUrl": "https://info.boydcorp.com/hubfs/Thermal/Air-Cooling/Boyd-Board-Level-Heatsinks-Catalog.pdf",
+            "datasheetInfo": {
+                "part": {
+                    "partNumber": "577202B00000G",
+                    "series": "5772",
+                    "description": "Slim, low cost channel style heat sink with no solderable tabs",
+                    "mountingLevel": "boardLevel",
+                    "packageFit": [
+                        "TO-220"
+                    ],
+                    "devicesPerHeatsink": 1
+                },
+                "thermal": {
+                    "naturalConvection": {
+                        "thermalResistance": 24.4,
+                        "temperatureRise": 75
+                    },
+                    "temperatureRiseVsPower": {
+                        "xLabel": "Heat dissipated [W]",
+                        "xData": [
+                            0.525,
+                            1.025,
+                            2.025,
+                            3.025,
+                            4.025
+                        ],
+                        "yLabel": "Mounting surface temperature rise above ambient [K]",
+                        "yData": [
+                            15.5,
+                            28.0,
+                            51.2,
+                            72.1,
+                            90.3
+                        ],
+                        "conditions": {
+                            "cooling": "natural convection"
+                        }
+                    },
+                    "thermalResistanceVsAirVelocity": {
+                        "xLabel": "Air velocity [m/s]",
+                        "xData": [
+                            0.5334,
+                            1.016,
+                            2.032,
+                            3.048,
+                            4.064,
+                            5.08
+                        ],
+                        "yLabel": "Thermal resistance, mounting surface to ambient [K/W]",
+                        "yData": [
+                            13.0,
+                            9.6,
+                            6.8,
+                            6.4,
+                            6.1,
+                            6.0
+                        ],
+                        "conditions": {
+                            "cooling": "forced convection"
+                        }
+                    }
+                },
+                "mechanical": {
+                    "length": {
+                        "nominal": 0.01905
+                    },
+                    "width": {
+                        "nominal": 0.01321
+                    },
+                    "height": {
+                        "nominal": 0.0127
+                    },
+                    "material": "aluminium",
+                    "materialThickness": 0.00127,
+                    "finish": "blackAnodized",
+                    "attachment": [
+                        "screwOrBolt"
+                    ],
+                    "solderTabCount": 0,
+                    "mountingHoleDiameter": 0.00381
+                },
+                "provenance": [
+                    {
+                        "source": "manufacturerDatasheet",
+                        "sourceName": "Boyd Board Level Heat Sinks catalog, p.34-35",
+                        "sourceUrl": "https://info.boydcorp.com/hubfs/Thermal/Air-Cooling/Boyd-Board-Level-Heatsinks-Catalog.pdf",
+                        "retrievedDate": "2026-10-18",
+                        "verification": "valuesReadFromSource",
+                        "verificationDate": "2026-10-18",
+                        "verificationMethod": "Natural-convection thermal resistance stated at a 75 C mounting-surface rise; dimensions from the 5770/5771/5772 outline drawing, 'A' dim = 12.70 mm, mounting hole 3.81 mm thru, 1.27 mm thick aluminum, black anodize",
+                        "fields": [
+                            "part",
+                            "thermal.naturalConvection",
+                            "mechanical"
+                        ]
+                    },
+                    {
+                        "source": "manufacturerDatasheet",
+                        "sourceName": "Aavid 577202B00000G product sheet",
+                        "sourceUrl": "https://store.comet.bg/download-file.php?id=17103",
+                        "retrievedDate": "2026-10-18",
+                        "verification": "valuesReadFromSource",
+                        "verificationDate": "2026-10-18",
+                        "verificationMethod": "Both curves read from the datasheet figure, not tabulated: thermal resistance within +-0.2 K/W at 105-1000 ft/min (converted x 0.00508 m/s), temperature rise within +-1 K",
+                        "fields": [
+                            "thermal.temperatureRiseVsPower",
+                            "thermal.thermalResistanceVsAirVelocity"
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

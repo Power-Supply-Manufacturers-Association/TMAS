@@ -1,0 +1,49 @@
+{
+    "inputs": {
+        "designRequirements": {
+            "name": "XFP cage heatsink clip",
+            "family": "heatsinkAccessory",
+            "heatsinkAccessory": {
+                "kind": "clip",
+                "packageFit": [
+                    "XFP"
+                ],
+                "mountingLevel": "pluggableModule"
+            }
+        }
+    },
+    "thermalManagement": {
+        "family": "heatsinkAccessory",
+        "manufacturerInfo": {
+            "name": "Molex",
+            "reference": "74736-0230",
+            "description": "CLIP HEAT SINK XFP",
+            "datasheetInfo": {
+                "part": {
+                    "partNumber": "74736-0230",
+                    "description": "CLIP HEAT SINK XFP",
+                    "kind": "clip",
+                    "mountingLevel": "pluggableModule",
+                    "packageFit": [
+                        "XFP"
+                    ]
+                },
+                "provenance": [
+                    {
+                        "source": "scrape",
+                        "sourceName": "datasheetarchive.com part listing",
+                        "sourceUrl": "https://www.datasheetarchive.com/datasheet/74736-0230/Molex?version=1",
+                        "retrievedDate": "2026-09-24",
+                        "fields": [
+                            "part.kind",
+                            "part.mountingLevel",
+                            "part.packageFit"
+                        ],
+                        "verification": "notAttempted"
+                    }
+                ]
+            },
+            "orderCode": "0747360230"
+        }
+    }
+}

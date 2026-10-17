@@ -1,0 +1,98 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://psma.com/tmas/thermalManagement.json",
+    "$comment": "SPDX-License-Identifier: MIT",
+    "title": "thermalManagement",
+    "description": "A thermal-management part: the value of the `thermalManagement` field of a TMAS (or PEAS) document. One object for every TMAS family, discriminated by the pinned `family` const (heatsink / thermalInterfaceMaterial / fan / heatsinkAccessory) so the whole module needs ONE PEAS discriminator however many families it grows. An empty object is the pre-sourcing seed; `{family}` alone is a seed that already names the kind of part.",
+    "type": "object",
+    "properties": {
+        "family": {
+            "$ref": "./utils.json#/$defs/family"
+        },
+        "distributorsInfo": {
+            "description": "Where to buy this part.",
+            "type": "array",
+            "items": {
+                "$ref": "https://psma.com/peas/utils.json#/$defs/distributorInfo"
+            }
+        },
+        "substitutesInfo": {
+            "description": "Parts that can replace this one.",
+            "type": "array",
+            "items": {
+                "$ref": "https://psma.com/peas/utils.json#/$defs/substituteInfo"
+            }
+        }
+    },
+    "oneOf": [
+        {
+            "description": "Pre-sourcing seed: an empty object whose requirements live in the enclosing document's inputs.designRequirements.",
+            "maxProperties": 0
+        },
+        {
+            "description": "Heatsink.",
+            "properties": {
+                "family": {
+                    "const": "heatsink"
+                },
+                "manufacturerInfo": {
+                    "$ref": "./heatsink.json#/$defs/manufacturerInfo"
+                }
+            },
+            "required": [
+                "family"
+            ]
+        },
+        {
+            "description": "Thermal interface material.",
+            "properties": {
+                "family": {
+                    "const": "thermalInterfaceMaterial"
+                },
+                "manufacturerInfo": {
+                    "$ref": "./thermalInterfaceMaterial.json#/$defs/manufacturerInfo"
+                }
+            },
+            "required": [
+                "family"
+            ]
+        },
+        {
+            "description": "Fan or blower.",
+            "properties": {
+                "family": {
+                    "const": "fan"
+                },
+                "manufacturerInfo": {
+                    "$ref": "./fan.json#/$defs/manufacturerInfo"
+                }
+            },
+            "required": [
+                "family"
+            ]
+        },
+        {
+            "description": "Heatsink mounting hardware: clip, hook, push pin, screw, base support, mounting kit or installation tool.",
+            "properties": {
+                "family": {
+                    "const": "heatsinkAccessory"
+                },
+                "manufacturerInfo": {
+                    "$ref": "./heatsinkAccessory.json#/$defs/manufacturerInfo"
+                }
+            },
+            "required": [
+                "family"
+            ]
+        }
+    ],
+    "dependentRequired": {
+        "distributorsInfo": [
+            "manufacturerInfo"
+        ],
+        "substitutesInfo": [
+            "manufacturerInfo"
+        ]
+    },
+    "unevaluatedProperties": false
+}

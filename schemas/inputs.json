@@ -1,0 +1,69 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://psma.com/tmas/inputs.json",
+    "$comment": "SPDX-License-Identifier: MIT",
+    "title": "inputs",
+    "description": "The inputs used to select or evaluate a thermal-management part: design requirements plus operating points. A cooling part has no electrical ports (a fan's supply aside), so operating points are not the PEAS two-terminal / multi-port templates: each is the heat load, the ambient + cooling conditions (PEAS operatingConditions, so cooling is described exactly as every other family describes it) and the few part-specific stimuli.",
+    "type": "object",
+    "properties": {
+        "operatingPoints": {
+            "description": "Operating points the part must satisfy.",
+            "title": "operatingPoints",
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/operatingPoint"
+            },
+            "minItems": 1
+        },
+        "designRequirements": {
+            "description": "Data describing the design requirements.",
+            "title": "designRequirements",
+            "$ref": "./inputs/designRequirements.json"
+        }
+    },
+    "required": [
+        "designRequirements"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+        "operatingPoint": {
+            "title": "thermalManagementOperatingPoint",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "name": {
+                    "description": "Label of this operating point.",
+                    "type": "string"
+                },
+                "conditions": {
+                    "description": "Ambient temperature, humidity and cooling (natural / forced convection / heatsink / cold plate).",
+                    "$ref": "https://psma.com/peas/inputs/operatingConditions.json"
+                },
+                "powerDissipation": {
+                    "description": "Heat the part must move at this point (heatsink, interface material), in W.",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "mountingPressure": {
+                    "description": "Clamping pressure across an interface material, in Pa.",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "supplyVoltage": {
+                    "description": "Fan supply voltage at this point, in V.",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "pwmDutyCycle": {
+                    "description": "Fan PWM speed-control duty cycle, as a fraction (0..1).",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                }
+            },
+            "required": [
+                "conditions"
+            ]
+        }
+    }
+}

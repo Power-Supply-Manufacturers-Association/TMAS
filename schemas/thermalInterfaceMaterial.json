@@ -1,0 +1,288 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://psma.com/tmas/thermalInterfaceMaterial.json",
+    "$comment": "SPDX-License-Identifier: MIT",
+    "title": "thermalInterfaceMaterial",
+    "description": "Thermal interface material (TIM) family of TMAS: the layer between a component and its heatsink or cold plate. Covers insulating pads (Sil-Pad class), soft gap pads, dispensed gap fillers, greases/pastes, phase-change materials, thermally conductive adhesives and tapes, graphite sheets and metal foils, sold as sheets, rolls, die-cut package shapes or dispensed volumes. The operating-condition counterpart is PEAS heatsinkCooling / coldPlateCooling `interfaceThermalResistance` + `interfaceThickness`, and `interfacePart` names this record by URI.",
+    "$defs": {
+        "manufacturerInfo": {
+            "title": "thermalInterfaceMaterialManufacturerInfo",
+            "allOf": [
+                {
+                    "$ref": "./utils.json#/$defs/manufacturerInfoBase"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "datasheetInfo": {
+                            "$ref": "#/$defs/datasheetInfo"
+                        }
+                    },
+                    "required": [
+                        "datasheetInfo"
+                    ]
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "datasheetInfo": {
+            "title": "thermalInterfaceMaterialDatasheetInfo",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "part": {
+                    "$ref": "#/$defs/part"
+                },
+                "thermal": {
+                    "$ref": "#/$defs/thermal"
+                },
+                "electrical": {
+                    "$ref": "#/$defs/electrical"
+                },
+                "mechanical": {
+                    "$ref": "#/$defs/mechanical"
+                },
+                "provenance": {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/provenance"
+                }
+            },
+            "required": [
+                "part"
+            ]
+        },
+        "part": {
+            "title": "thermalInterfaceMaterialPart",
+            "allOf": [
+                {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/datasheetInfoPartBase"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "form": {
+                            "$ref": "#/$defs/form"
+                        },
+                        "technology": {
+                            "description": "Base material system.",
+                            "type": "string",
+                            "enum": [
+                                "silicone",
+                                "nonSilicone",
+                                "acrylic",
+                                "epoxy",
+                                "polyimide",
+                                "graphite",
+                                "metal",
+                                "ceramic"
+                            ]
+                        },
+                        "carrier": {
+                            "description": "Reinforcing carrier inside the layer.",
+                            "type": "string",
+                            "enum": [
+                                "none",
+                                "fiberglass",
+                                "polyimide",
+                                "polyester",
+                                "aluminiumFoil"
+                            ]
+                        },
+                        "configuration": {
+                            "description": "How this orderable part is supplied.",
+                            "type": "string",
+                            "enum": [
+                                "sheet",
+                                "roll",
+                                "dieCut",
+                                "syringe",
+                                "cartridge",
+                                "jar",
+                                "tube"
+                            ]
+                        },
+                        "packageFit": {
+                            "description": "For a die-cut part: the package outline it is cut to.",
+                            "$ref": "./utils.json#/$defs/packageFit"
+                        },
+                        "adhesive": {
+                            "description": "Pressure-sensitive adhesive coating.",
+                            "type": "string",
+                            "enum": [
+                                "none",
+                                "oneSide",
+                                "bothSides"
+                            ]
+                        },
+                        "electricallyInsulating": {
+                            "description": "True when the manufacturer states the material is electrically insulating.",
+                            "type": "boolean"
+                        }
+                    }
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "packageThermalResistance": {
+            "title": "packageThermalResistance",
+            "description": "Case-to-sink thermal resistance through this material for one named package, against mounting pressure.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "package": {
+                    "description": "Package the figure is measured on, as the datasheet names it (e.g. 'TO-220').",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "thermalResistanceVsPressure": {
+                    "description": "Thermal resistance (y, K/W) against mounting pressure (x, Pa).",
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/curve"
+                }
+            },
+            "required": [
+                "package",
+                "thermalResistanceVsPressure"
+            ]
+        },
+        "thermal": {
+            "title": "thermalInterfaceMaterialThermal",
+            "allOf": [
+                {
+                    "$ref": "./utils.json#/$defs/thermalBase"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "thermalConductivity": {
+                            "description": "Bulk thermal conductivity, in W/(m K).",
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                        },
+                        "thermalConductivityTestMethod": {
+                            "description": "Standard the conductivity is measured to: ASTM D5470 (steady-state, the usual TIM method), ASTM E1461 (laser flash) or ISO 22007-2 (transient plane source / hot disk).",
+                            "type": "string",
+                            "enum": [
+                                "astmD5470",
+                                "astmE1461",
+                                "iso22007-2"
+                            ]
+                        },
+                        "thermalImpedanceVsPressure": {
+                            "description": "Area-normalised thermal impedance including interfacial resistance (y, K m^2/W) against mounting pressure (x, Pa). Datasheets print degC in^2/W at psi: multiply by 6.4516e-4 and 6894.757 respectively.",
+                            "$ref": "https://psma.com/peas/utils.json#/$defs/curve"
+                        },
+                        "packageThermalResistance": {
+                            "description": "Per-package case-to-sink thermal resistance curves, one entry per package the datasheet reports.",
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/$defs/packageThermalResistance"
+                            },
+                            "minItems": 1
+                        },
+                        "phaseChangeTemperature": {
+                            "description": "Temperature at which a phase-change material softens and flows, in degrees Celsius.",
+                            "type": "number"
+                        }
+                    }
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "electrical": {
+            "title": "thermalInterfaceMaterialElectrical",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "breakdownVoltage": {
+                    "description": "Dielectric breakdown voltage through the stated thickness, in V (AC RMS unless `breakdownVoltageType` says DC).",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "breakdownVoltageType": {
+                    "type": "string",
+                    "enum": [
+                        "ac",
+                        "dc"
+                    ]
+                },
+                "dielectricConstant": {
+                    "description": "Relative permittivity, dimensionless.",
+                    "type": "number",
+                    "minimum": 1
+                },
+                "dielectricConstantFrequency": {
+                    "description": "Frequency at which `dielectricConstant` is stated, in Hz.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "volumeResistivity": {
+                    "description": "Volume resistivity, in ohm m.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                }
+            },
+            "dependentRequired": {
+                "breakdownVoltageType": [
+                    "breakdownVoltage"
+                ],
+                "dielectricConstantFrequency": [
+                    "dielectricConstant"
+                ]
+            }
+        },
+        "mechanical": {
+            "title": "thermalInterfaceMaterialMechanical",
+            "description": "Sheet or die-cut outline (PEAS datasheetInfoMechanical length/width, in m), thickness and physical properties.",
+            "allOf": [
+                {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/datasheetInfoMechanical"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "thickness": {
+                            "description": "Layer thickness, in m. For a paste or liquid, the minimum bond-line thickness the datasheet states.",
+                            "$ref": "https://psma.com/peas/utils.json#/$defs/dimensionWithTolerance"
+                        },
+                        "hardness": {
+                            "$ref": "./utils.json#/$defs/hardness"
+                        },
+                        "density": {
+                            "description": "Density, in kg/m^3.",
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                        },
+                        "tensileStrength": {
+                            "description": "Tensile strength, in Pa.",
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                        },
+                        "flammabilityRating": {
+                            "$ref": "./utils.json#/$defs/flammabilityRating"
+                        },
+                        "colour": {
+                            "description": "Colour as the datasheet names it.",
+                            "type": "string"
+                        }
+                    }
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "form": {
+            "title": "thermalInterfaceMaterialForm",
+            "description": "Kind of interface material. 'insulatorPad' = thin, hard, carrier-reinforced electrically insulating pad (Sil-Pad class); 'gapPad' = soft, compliant pad that fills tolerance gaps; 'liquidGapFiller' = dispensed and cured in place; 'grease' = non-curing paste; 'phaseChange' = solid at room temperature, flows above its phase-change temperature.",
+            "type": "string",
+            "enum": [
+                "insulatorPad",
+                "gapPad",
+                "liquidGapFiller",
+                "grease",
+                "phaseChange",
+                "adhesive",
+                "adhesiveTape",
+                "graphiteSheet",
+                "metalFoil"
+            ]
+        }
+    }
+}

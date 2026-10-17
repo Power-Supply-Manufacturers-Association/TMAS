@@ -1,0 +1,38 @@
+{
+    "inputs": {
+        "designRequirements": {
+            "name": "Press-in tool for a heatsink hook",
+            "family": "heatsinkAccessory"
+        }
+    },
+    "thermalManagement": {
+        "family": "heatsinkAccessory",
+        "manufacturerInfo": {
+            "name": "Molex",
+            "reference": "62100-6900",
+            "description": "PRESS-IN TOOL FOR HEATSINK HOOK",
+            "datasheetInfo": {
+                "part": {
+                    "partNumber": "62100-6900",
+                    "description": "PRESS-IN TOOL FOR HEATSINK HOOK",
+                    "kind": "installationTool",
+                    "toolAction": "pressIn"
+                },
+                "provenance": [
+                    {
+                        "source": "scrape",
+                        "sourceName": "datasheetarchive.com part listing",
+                        "sourceUrl": "https://www.datasheetarchive.com/datasheet/0621006900/Molex?version=1",
+                        "retrievedDate": "2026-09-24",
+                        "fields": [
+                            "part.kind",
+                            "part.toolAction"
+                        ],
+                        "verification": "notAttempted"
+                    }
+                ]
+            },
+            "orderCode": "0621006900"
+        }
+    }
+}

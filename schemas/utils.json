@@ -1,0 +1,130 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://psma.com/tmas/utils.json",
+    "$comment": "SPDX-License-Identifier: MIT",
+    "title": "TMAS utils",
+    "description": "Definitions shared by the TMAS (Thermal Management Agnostic Structure) families. Anything shared with another module lives in PEAS and is $ref-ed from here; nothing here is referenced from outside TMAS.",
+    "$defs": {
+        "family": {
+            "title": "thermalManagementFamily",
+            "description": "The TMAS family discriminator. Pinned as a const by each branch of thermalManagement.json's oneOf, and repeated in designRequirements so a seed can say which kind of cooling part it needs before one is chosen. heatsinkAccessory is heatsink mounting hardware (clips, hooks, push pins, base supports, mounting kits, installation tools).",
+            "type": "string",
+            "enum": [
+                "heatsink",
+                "thermalInterfaceMaterial",
+                "fan",
+                "heatsinkAccessory"
+            ]
+        },
+        "manufacturerInfoBase": {
+            "title": "thermalManagementManufacturerInfoBase",
+            "description": "The PEAS manufacturerInfo fields, by JSON pointer. Open base: each family composes it with its own datasheetInfo by allOf and seals the result once with unevaluatedProperties:false.",
+            "type": "object",
+            "properties": {
+                "name": {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/name"
+                },
+                "reference": {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/reference"
+                },
+                "status": {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/status"
+                },
+                "description": {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/description"
+                },
+                "orderCode": {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/orderCode"
+                },
+                "datasheetUrl": {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/datasheetUrl"
+                },
+                "family": {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/family"
+                },
+                "series": {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/series"
+                }
+            },
+            "required": [
+                "name"
+            ]
+        },
+        "thermalBase": {
+            "title": "thermalManagementThermalBase",
+            "description": "Operating temperature (PEAS datasheetInfoThermal) plus storage temperature, both in degrees Celsius. Open base, sealed by each family.",
+            "allOf": [
+                {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/datasheetInfoThermal"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "storageTemperature": {
+                            "description": "Non-operating storage temperature range, in degrees Celsius.",
+                            "$ref": "https://psma.com/peas/utils.json#/$defs/dimensionWithTolerance"
+                        }
+                    }
+                }
+            ]
+        },
+        "packageFit": {
+            "title": "packageFit",
+            "description": "Package / case codes the part is made for, as the datasheet names them (e.g. 'TO-220', 'TO-247', 'TO-218', 'SOT-227', 'quarter brick'). Same free-text vocabulary as PEAS datasheetInfoPartBase.case.",
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+        },
+        "hardness": {
+            "title": "hardness",
+            "description": "Indentation hardness. Dimensionless: the number only means something together with its scale.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "value": {
+                    "description": "Hardness reading on `scale`, dimensionless.",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "scale": {
+                    "description": "Durometer scale: ASTM D2240 Shore A / Shore OO / Shore D, or Asker C (JIS K 7312 / SRIS 0101, common for soft gap pads).",
+                    "type": "string",
+                    "enum": [
+                        "shoreA",
+                        "shoreOO",
+                        "shoreD",
+                        "askerC"
+                    ]
+                }
+            },
+            "required": [
+                "value",
+                "scale"
+            ]
+        },
+        "flammabilityRating": {
+            "title": "flammabilityRating",
+            "description": "UL 94 flammability classification.",
+            "type": "string",
+            "enum": [
+                "HB",
+                "V-2",
+                "V-1",
+                "V-0",
+                "5VB",
+                "5VA",
+                "VTM-2",
+                "VTM-1",
+                "VTM-0",
+                "HBF",
+                "HF-2",
+                "HF-1"
+            ]
+        }
+    }
+}

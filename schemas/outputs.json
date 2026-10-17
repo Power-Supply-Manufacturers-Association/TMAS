@@ -1,0 +1,135 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://psma.com/tmas/outputs.json",
+    "$comment": "SPDX-License-Identifier: MIT",
+    "title": "outputs",
+    "description": "Outputs computed for one operating point of a TMAS part. Each block is independently optional and carries the PEAS outputBase {origin, methodUsed} provenance shell, sealed with unevaluatedProperties:false. The TMAS document holds an array of these; outputs[i] aligns positionally with inputs.operatingPoints[i].",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "heatsinkTemperature": {
+            "description": "Heatsink mounting-surface temperature under the operating point's heat load and cooling.",
+            "$ref": "#/$defs/heatsinkTemperatureOutput"
+        },
+        "interface": {
+            "description": "Temperature drop across a thermal interface material at the operating point's pressure and heat load.",
+            "$ref": "#/$defs/interfaceOutput"
+        },
+        "fanOperatingPoint": {
+            "description": "Where the fan's pressure-airflow curve meets the system's pressure drop.",
+            "$ref": "#/$defs/fanOperatingPointOutput"
+        }
+    },
+    "$defs": {
+        "heatsinkTemperatureOutput": {
+            "title": "heatsinkTemperatureOutput",
+            "allOf": [
+                {
+                    "$ref": "https://psma.com/peas/outputs/outputBase.json"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "mountingSurfaceTemperature": {
+                            "description": "Mounting-surface temperature, in degrees Celsius.",
+                            "type": "number"
+                        },
+                        "temperatureRise": {
+                            "description": "Mounting-surface rise above ambient, in K.",
+                            "type": "number",
+                            "minimum": 0
+                        },
+                        "thermalResistance": {
+                            "description": "Sink-to-ambient thermal resistance used, in K/W.",
+                            "type": "number",
+                            "minimum": 0
+                        },
+                        "airVelocity": {
+                            "description": "Approach air velocity used, in m/s (0 = natural convection).",
+                            "type": "number",
+                            "minimum": 0
+                        }
+                    },
+                    "required": [
+                        "mountingSurfaceTemperature"
+                    ]
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "interfaceOutput": {
+            "title": "interfaceOutput",
+            "allOf": [
+                {
+                    "$ref": "https://psma.com/peas/outputs/outputBase.json"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "thermalResistance": {
+                            "description": "Case-to-sink resistance through the interface, in K/W.",
+                            "type": "number",
+                            "minimum": 0
+                        },
+                        "temperatureDrop": {
+                            "description": "Temperature difference across the interface, in K.",
+                            "type": "number",
+                            "minimum": 0
+                        },
+                        "bondLineThickness": {
+                            "description": "Compressed layer thickness used, in m.",
+                            "type": "number",
+                            "minimum": 0
+                        }
+                    },
+                    "required": [
+                        "thermalResistance"
+                    ]
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "fanOperatingPointOutput": {
+            "title": "fanOperatingPointOutput",
+            "allOf": [
+                {
+                    "$ref": "https://psma.com/peas/outputs/outputBase.json"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "airflow": {
+                            "description": "Airflow delivered, in m^3/s.",
+                            "type": "number",
+                            "minimum": 0
+                        },
+                        "staticPressure": {
+                            "description": "Static pressure at the operating point, in Pa.",
+                            "type": "number",
+                            "minimum": 0
+                        },
+                        "speed": {
+                            "description": "Rotational speed, in rpm.",
+                            "type": "number",
+                            "minimum": 0
+                        },
+                        "inputPower": {
+                            "description": "Electrical input power, in W.",
+                            "type": "number",
+                            "minimum": 0
+                        },
+                        "acousticNoise": {
+                            "description": "Sound pressure level, in dBA.",
+                            "type": "number"
+                        }
+                    },
+                    "required": [
+                        "airflow",
+                        "staticPressure"
+                    ]
+                }
+            ],
+            "unevaluatedProperties": false
+        }
+    }
+}

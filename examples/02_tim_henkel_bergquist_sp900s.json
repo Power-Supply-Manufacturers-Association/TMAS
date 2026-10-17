@@ -1,0 +1,154 @@
+{
+    "inputs": {
+        "designRequirements": {
+            "name": "TO-220 insulating thermal pad",
+            "family": "thermalInterfaceMaterial",
+            "role": "discreteSemiconductor"
+        }
+    },
+    "thermalManagement": {
+        "family": "thermalInterfaceMaterial",
+        "manufacturerInfo": {
+            "name": "Henkel",
+            "reference": "SP900S-0.009-00-43",
+            "family": "BERGQUIST SIL PAD",
+            "series": "SIL PAD TSP 1600S",
+            "description": "Thermal pad, TO-220 cut, 0.229 mm, pink (also sold as SIL-PAD 900S)",
+            "datasheetUrl": "https://datasheets.tdx.henkel.com/BERGQUIST-SIL-PAD-TSP-1600S-en_GL.pdf",
+            "datasheetInfo": {
+                "part": {
+                    "partNumber": "SP900S-0.009-00-43",
+                    "series": "SIL PAD TSP 1600S",
+                    "form": "insulatorPad",
+                    "technology": "silicone",
+                    "carrier": "fiberglass",
+                    "configuration": "dieCut",
+                    "packageFit": [
+                        "TO-220"
+                    ],
+                    "electricallyInsulating": true
+                },
+                "thermal": {
+                    "operatingTemperature": {
+                        "minimum": -60,
+                        "maximum": 180
+                    },
+                    "thermalConductivity": 1.6,
+                    "thermalConductivityTestMethod": "astmD5470",
+                    "thermalImpedanceVsPressure": {
+                        "xLabel": "Mounting pressure [Pa]",
+                        "xData": [
+                            68947.6,
+                            172369.0,
+                            344738.0,
+                            689476.0,
+                            1378950.0
+                        ],
+                        "yLabel": "Thermal impedance [K m^2/W]",
+                        "yData": [
+                            0.000612902,
+                            0.00048387,
+                            0.000393548,
+                            0.000303225,
+                            0.000264516
+                        ]
+                    },
+                    "packageThermalResistance": [
+                        {
+                            "package": "TO-220",
+                            "thermalResistanceVsPressure": {
+                                "xLabel": "Mounting pressure [Pa]",
+                                "xData": [
+                                    68947.6,
+                                    172369.0,
+                                    344738.0,
+                                    689476.0,
+                                    1378950.0
+                                ],
+                                "yLabel": "Thermal resistance, case to sink [K/W]",
+                                "yData": [
+                                    3.96,
+                                    3.41,
+                                    2.9,
+                                    2.53,
+                                    2.32
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "electrical": {
+                    "breakdownVoltage": 5500,
+                    "breakdownVoltageType": "ac",
+                    "dielectricConstant": 6.0,
+                    "dielectricConstantFrequency": 1000,
+                    "volumeResistivity": 10000000000.0
+                },
+                "mechanical": {
+                    "length": {
+                        "nominal": 0.01905
+                    },
+                    "width": {
+                        "nominal": 0.0127
+                    },
+                    "thickness": {
+                        "nominal": 0.000229
+                    },
+                    "hardness": {
+                        "value": 92,
+                        "scale": "shoreA"
+                    },
+                    "tensileStrength": 9000000.0,
+                    "flammabilityRating": "V-0",
+                    "colour": "Pink"
+                },
+                "provenance": [
+                    {
+                        "source": "manufacturerDatasheet",
+                        "sourceName": "Henkel TDS BERGQUIST SIL PAD TSP 1600S, November 2018",
+                        "sourceUrl": "https://datasheets.tdx.henkel.com/BERGQUIST-SIL-PAD-TSP-1600S-en_GL.pdf",
+                        "retrievedDate": "2026-10-18",
+                        "verification": "valuesReadFromSource",
+                        "verificationDate": "2026-10-18",
+                        "verificationMethod": "Typical values. Thermal impedance per ASTM D5470 including interfacial resistance, tabulated at 10/25/50/100/200 psi in C-in2/W (converted x 6.4516e-4 K m2/W, x 6894.757 Pa); breakdown ASTM D149 Vac; dielectric constant ASTM D150 at 1000 Hz; volume resistivity ASTM D257; hardness ASTM D2240; tensile ASTM D412",
+                        "fields": [
+                            "part.form",
+                            "part.technology",
+                            "part.carrier",
+                            "part.electricallyInsulating",
+                            "thermal",
+                            "electrical",
+                            "mechanical.thickness",
+                            "mechanical.hardness",
+                            "mechanical.tensileStrength",
+                            "mechanical.flammabilityRating",
+                            "mechanical.colour"
+                        ]
+                    },
+                    {
+                        "source": "distributor",
+                        "sourceName": "DigiKey",
+                        "sourceUrl": "https://www.digikey.com/en/products/detail/bergquist/SP900S-0-009-00-43/307796",
+                        "retrievedDate": "2026-10-18",
+                        "verification": "valuesReadFromSource",
+                        "verificationDate": "2026-10-18",
+                        "fields": [
+                            "part.partNumber",
+                            "part.configuration",
+                            "part.packageFit",
+                            "mechanical.length",
+                            "mechanical.width"
+                        ]
+                    }
+                ]
+            }
+        },
+        "distributorsInfo": [
+            {
+                "name": "DigiKey",
+                "reference": "BER174-ND",
+                "link": "https://www.digikey.com/en/products/detail/bergquist/SP900S-0-009-00-43/307796"
+            }
+        ]
+    }
+}

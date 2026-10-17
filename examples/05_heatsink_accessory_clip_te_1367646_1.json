@@ -1,0 +1,37 @@
+{
+    "inputs": {
+        "designRequirements": {
+            "name": "Heatsink clip",
+            "family": "heatsinkAccessory"
+        }
+    },
+    "thermalManagement": {
+        "family": "heatsinkAccessory",
+        "manufacturerInfo": {
+            "name": "TE Connectivity",
+            "reference": "1367646-1",
+            "description": "HEATSINK CLIP STAMPED AND FORMED",
+            "datasheetInfo": {
+                "part": {
+                    "partNumber": "1367646-1",
+                    "description": "HEATSINK CLIP STAMPED AND FORMED",
+                    "kind": "clip",
+                    "construction": "stampedAndFormed"
+                },
+                "provenance": [
+                    {
+                        "source": "scrape",
+                        "sourceName": "datasheetarchive.com part listing",
+                        "sourceUrl": "https://www.datasheetarchive.com/datasheet/1367646-1/TE-Connectivity?version=1",
+                        "retrievedDate": "2026-09-24",
+                        "fields": [
+                            "part.kind",
+                            "part.construction"
+                        ],
+                        "verification": "notAttempted"
+                    }
+                ]
+            }
+        }
+    }
+}

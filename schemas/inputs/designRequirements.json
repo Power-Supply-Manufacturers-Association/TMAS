@@ -1,0 +1,345 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://psma.com/tmas/inputs/designRequirements.json",
+    "$comment": "SPDX-License-Identifier: MIT",
+    "title": "designRequirements",
+    "description": "The requirements a TMAS part (heatsink, thermal interface material, fan or heatsink mounting hardware) must meet. Built on the PEAS designRequirementsBase mixin with a `family` discriminator; the family's own requirements sit in a sub-object named after the family, and a sub-object for another family is rejected. `allowedTechnologies` is narrowed per family to that family's construction / form / fan-type / accessory-kind vocabulary. Closed via top-level unevaluatedProperties.",
+    "allOf": [
+        {
+            "$ref": "https://psma.com/peas/utils.json#/$defs/designRequirementsBase"
+        },
+        {
+            "type": "object",
+            "properties": {
+                "family": {
+                    "description": "The kind of thermal-management part required. Aligns with thermalManagement.family.",
+                    "$ref": "../utils.json#/$defs/family"
+                },
+                "role": {
+                    "description": "What the part cools.",
+                    "type": "string",
+                    "enum": [
+                        "discreteSemiconductor",
+                        "powerModule",
+                        "magnetic",
+                        "integratedCircuit",
+                        "pluggableModule",
+                        "enclosure",
+                        "board"
+                    ]
+                },
+                "heatsink": {
+                    "$ref": "#/$defs/heatsinkRequirements"
+                },
+                "thermalInterfaceMaterial": {
+                    "$ref": "#/$defs/thermalInterfaceMaterialRequirements"
+                },
+                "fan": {
+                    "$ref": "#/$defs/fanRequirements"
+                },
+                "heatsinkAccessory": {
+                    "$ref": "#/$defs/heatsinkAccessoryRequirements"
+                }
+            },
+            "required": [
+                "family"
+            ],
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "family": {
+                                "const": "heatsink"
+                            }
+                        },
+                        "required": [
+                            "family"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "allowedTechnologies": {
+                                "items": {
+                                    "$ref": "../heatsink.json#/$defs/construction"
+                                }
+                            }
+                        },
+                        "not": {
+                            "anyOf": [
+                                {
+                                    "required": [
+                                        "thermalInterfaceMaterial"
+                                    ]
+                                },
+                                {
+                                    "required": [
+                                        "fan"
+                                    ]
+                                },
+                                {
+                                    "required": [
+                                        "heatsinkAccessory"
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "family": {
+                                "const": "thermalInterfaceMaterial"
+                            }
+                        },
+                        "required": [
+                            "family"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "allowedTechnologies": {
+                                "items": {
+                                    "$ref": "../thermalInterfaceMaterial.json#/$defs/form"
+                                }
+                            }
+                        },
+                        "not": {
+                            "anyOf": [
+                                {
+                                    "required": [
+                                        "heatsink"
+                                    ]
+                                },
+                                {
+                                    "required": [
+                                        "fan"
+                                    ]
+                                },
+                                {
+                                    "required": [
+                                        "heatsinkAccessory"
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "family": {
+                                "const": "fan"
+                            }
+                        },
+                        "required": [
+                            "family"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "allowedTechnologies": {
+                                "items": {
+                                    "$ref": "../fan.json#/$defs/fanType"
+                                }
+                            }
+                        },
+                        "not": {
+                            "anyOf": [
+                                {
+                                    "required": [
+                                        "heatsink"
+                                    ]
+                                },
+                                {
+                                    "required": [
+                                        "thermalInterfaceMaterial"
+                                    ]
+                                },
+                                {
+                                    "required": [
+                                        "heatsinkAccessory"
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "family": {
+                                "const": "heatsinkAccessory"
+                            }
+                        },
+                        "required": [
+                            "family"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "allowedTechnologies": {
+                                "items": {
+                                    "$ref": "../heatsinkAccessory.json#/$defs/kind"
+                                }
+                            }
+                        },
+                        "not": {
+                            "anyOf": [
+                                {
+                                    "required": [
+                                        "heatsink"
+                                    ]
+                                },
+                                {
+                                    "required": [
+                                        "thermalInterfaceMaterial"
+                                    ]
+                                },
+                                {
+                                    "required": [
+                                        "fan"
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "unevaluatedProperties": false,
+    "$defs": {
+        "heatsinkRequirements": {
+            "title": "heatsinkRequirements",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "maximumThermalResistance": {
+                    "description": "Largest acceptable sink-to-ambient thermal resistance at the design air velocity, in K/W.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "airVelocity": {
+                    "description": "Approach air velocity the resistance requirement applies at, in m/s (0 = natural convection).",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "packageFit": {
+                    "description": "Package(s) the heatsink must accept.",
+                    "$ref": "../utils.json#/$defs/packageFit"
+                },
+                "mountingLevel": {
+                    "$ref": "../heatsink.json#/$defs/mountingLevel"
+                },
+                "allowedAttachments": {
+                    "description": "Acceptable attachment methods. If absent, all are allowed.",
+                    "$ref": "../heatsink.json#/$defs/attachment"
+                }
+            }
+        },
+        "thermalInterfaceMaterialRequirements": {
+            "title": "thermalInterfaceMaterialRequirements",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "maximumThermalImpedance": {
+                    "description": "Largest acceptable area-normalised thermal impedance at `mountingPressure`, in K m^2/W.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "mountingPressure": {
+                    "description": "Clamping pressure available, in Pa.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "electricallyInsulating": {
+                    "description": "True when the interface must insulate the device tab from the heatsink.",
+                    "type": "boolean"
+                },
+                "minimumBreakdownVoltage": {
+                    "description": "Smallest acceptable dielectric breakdown voltage, in V (AC RMS).",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "maximumThickness": {
+                    "description": "Largest acceptable layer thickness, in m.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "packageFit": {
+                    "description": "Package outline a die-cut part must match.",
+                    "$ref": "../utils.json#/$defs/packageFit"
+                }
+            }
+        },
+        "fanRequirements": {
+            "title": "fanRequirements",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "supplyVoltage": {
+                    "description": "Supply available to the fan, in V.",
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/dimensionWithTolerance"
+                },
+                "minimumAirflow": {
+                    "description": "Airflow the fan must deliver at `systemPressureDrop`, in m^3/s.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "systemPressureDrop": {
+                    "description": "Static pressure the system presents at `minimumAirflow`, in Pa.",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "maximumAcousticNoise": {
+                    "description": "Loudest acceptable sound pressure level, in dBA.",
+                    "type": "number"
+                },
+                "minimumLifeExpectancy": {
+                    "description": "Shortest acceptable rated life, in hours.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "tachometerRequired": {
+                    "type": "boolean"
+                },
+                "pwmControlRequired": {
+                    "type": "boolean"
+                },
+                "maximumFrameSize": {
+                    "description": "Largest acceptable frame face edge, in m.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                }
+            }
+        },
+        "heatsinkAccessoryRequirements": {
+            "title": "heatsinkAccessoryRequirements",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "kind": {
+                    "description": "The kind of mounting hardware required.",
+                    "$ref": "../heatsinkAccessory.json#/$defs/kind"
+                },
+                "packageFit": {
+                    "description": "Package(s) or pluggable form factor(s) the hardware must fit.",
+                    "$ref": "../utils.json#/$defs/packageFit"
+                },
+                "mountingLevel": {
+                    "$ref": "../heatsink.json#/$defs/mountingLevel"
+                },
+                "compatibleWith": {
+                    "description": "The heatsink(s) the hardware must fit, by URI in the PEAS partUri grammar.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "https://psma.com/peas/utils.json#/$defs/partUri"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                }
+            }
+        }
+    }
+}

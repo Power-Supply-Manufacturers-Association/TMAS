@@ -1,0 +1,46 @@
+{
+    "inputs": {
+        "designRequirements": {
+            "name": "Heatsink mounting kit",
+            "family": "heatsinkAccessory"
+        }
+    },
+    "thermalManagement": {
+        "family": "heatsinkAccessory",
+        "manufacturerInfo": {
+            "name": "TE Connectivity",
+            "reference": "8-1542009-6",
+            "description": "1UHSKIT RM 2SCREWS FOAMINSUL BA",
+            "datasheetInfo": {
+                "part": {
+                    "partNumber": "8-1542009-6",
+                    "description": "1UHSKIT RM 2SCREWS FOAMINSUL BA",
+                    "kind": "mountingKit",
+                    "kitContents": [
+                        {
+                            "item": "screw",
+                            "quantity": 2
+                        },
+                        {
+                            "item": "insulator",
+                            "material": "foam"
+                        }
+                    ]
+                },
+                "provenance": [
+                    {
+                        "source": "scrape",
+                        "sourceName": "datasheetarchive.com part listing",
+                        "sourceUrl": "https://www.datasheetarchive.com/datasheet/8-1542009-6/TE-Connectivity?version=1",
+                        "retrievedDate": "2026-09-24",
+                        "fields": [
+                            "part.kind",
+                            "part.kitContents"
+                        ],
+                        "verification": "notAttempted"
+                    }
+                ]
+            }
+        }
+    }
+}

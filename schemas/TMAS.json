@@ -1,0 +1,33 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://psma.com/tmas/TMAS.json",
+    "$comment": "SPDX-License-Identifier: MIT",
+    "title": "TMAS",
+    "description": "Thermal Management Agnostic Structure (TMAS). A document carries inputs, one `thermalManagement` part (heatsink, thermal interface material, fan or heatsink mounting hardware, discriminated inside it by `family`), and outputs. TMAS parts are the orderable counterparts of the PEAS cooling conditions (utils.json#/$defs/heatsinkCooling, coldPlateCooling, forcedConvectionCooling): those describe the cooling a component sees; a TMAS record describes the part that provides it, and the cooling condition names it by URI (`part` / `interfacePart`).",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "inputs": {
+            "description": "Design requirements and operating points for this part.",
+            "title": "inputs",
+            "$ref": "./inputs.json"
+        },
+        "thermalManagement": {
+            "description": "The thermal-management part.",
+            "title": "thermalManagement",
+            "$ref": "./thermalManagement.json"
+        },
+        "outputs": {
+            "description": "Computed results per operating point. outputs[i] aligns positionally with inputs.operatingPoints[i].",
+            "title": "outputs",
+            "type": "array",
+            "items": {
+                "$ref": "./outputs.json"
+            }
+        }
+    },
+    "required": [
+        "inputs",
+        "thermalManagement"
+    ]
+}

@@ -1,0 +1,163 @@
+{
+    "$comment": "Two views of one design decision. `sasDocument`: the MOSFET's SAS document; its operating point's PEAS cooling (heatsinkCooling) names the TMAS heatsink and interface pad by URI, and carries the numbers the thermal model uses (24.4 K/W natural convection at a 75 K rise from the heatsink record; 2.9 K/W = the pad's TO-220 figure at 50 psi). `ciasBrick`: the same component placed in a CIAS brick as an inline PEAS document, the way TAS stage circuits carry it.",
+    "sasDocument": {
+        "inputs": {
+            "operatingPoints": [
+                {
+                    "name": "full load, 50 C ambient",
+                    "conditions": {
+                        "ambientTemperature": 50,
+                        "cooling": {
+                            "thermalResistance": 24.4,
+                            "part": "TAS/data/thermal_management.ndjson?partNumber=577202B00000G",
+                            "interfaceThermalResistance": 2.9,
+                            "interfaceThickness": 0.000229,
+                            "interfacePart": "TAS/data/thermal_management.ndjson?partNumber=SP900S-0.009-00-43"
+                        }
+                    },
+                    "excitationsPerPort": [
+                        {
+                            "port": "drain",
+                            "excitation": {
+                                "frequency": 200000,
+                                "voltage": {
+                                    "processed": {
+                                        "label": "rectangular",
+                                        "peak": 12,
+                                        "offset": 6
+                                    }
+                                },
+                                "current": {
+                                    "processed": {
+                                        "label": "rectangular",
+                                        "peak": 4,
+                                        "offset": 2
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "designRequirements": {
+                "name": "12 V low-side switch, TO-220 on a board-level heatsink",
+                "deviceType": "mosfet",
+                "ratedDrainSourceVoltage": 30,
+                "ratedContinuousDrainCurrent": 10,
+                "maximumJunctionTemperature": 150
+            }
+        },
+        "mosfet": {},
+        "outputs": [
+            {}
+        ]
+    },
+    "ciasBrick": {
+        "name": "low-side-switch-to220-on-heatsink",
+        "ports": [
+            {
+                "name": "sw"
+            },
+            {
+                "name": "gnd"
+            },
+            {
+                "name": "gate"
+            }
+        ],
+        "components": [
+            {
+                "name": "Q1",
+                "data": {
+                    "semiconductor": {
+                        "mosfet": {}
+                    },
+                    "inputs": {
+                        "operatingPoints": [
+                            {
+                                "name": "full load, 50 C ambient",
+                                "conditions": {
+                                    "ambientTemperature": 50,
+                                    "cooling": {
+                                        "thermalResistance": 24.4,
+                                        "part": "TAS/data/thermal_management.ndjson?partNumber=577202B00000G",
+                                        "interfaceThermalResistance": 2.9,
+                                        "interfaceThickness": 0.000229,
+                                        "interfacePart": "TAS/data/thermal_management.ndjson?partNumber=SP900S-0.009-00-43"
+                                    }
+                                },
+                                "excitationsPerPort": [
+                                    {
+                                        "port": "drain",
+                                        "excitation": {
+                                            "frequency": 200000,
+                                            "voltage": {
+                                                "processed": {
+                                                    "label": "rectangular",
+                                                    "peak": 12,
+                                                    "offset": 6
+                                                }
+                                            },
+                                            "current": {
+                                                "processed": {
+                                                    "label": "rectangular",
+                                                    "peak": 4,
+                                                    "offset": 2
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "designRequirements": {
+                            "name": "12 V low-side switch, TO-220 on a board-level heatsink",
+                            "deviceType": "mosfet",
+                            "ratedDrainSourceVoltage": 30,
+                            "ratedContinuousDrainCurrent": 10,
+                            "maximumJunctionTemperature": 150
+                        }
+                    }
+                }
+            }
+        ],
+        "connections": [
+            {
+                "name": "drain",
+                "endpoints": [
+                    {
+                        "component": "Q1",
+                        "pin": "D"
+                    },
+                    {
+                        "port": "sw"
+                    }
+                ]
+            },
+            {
+                "name": "source",
+                "endpoints": [
+                    {
+                        "component": "Q1",
+                        "pin": "S"
+                    },
+                    {
+                        "port": "gnd"
+                    }
+                ]
+            },
+            {
+                "name": "g",
+                "endpoints": [
+                    {
+                        "component": "Q1",
+                        "pin": "G"
+                    },
+                    {
+                        "port": "gate"
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,264 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://psma.com/tmas/heatsink.json",
+    "$comment": "SPDX-License-Identifier: MIT",
+    "title": "heatsink",
+    "description": "Heatsink family of TMAS: a passive conductor-and-fin body that moves heat from a component's mounting surface to the surrounding air. Covers extruded, stamped, bonded-fin, folded-fin, skived, pin-fin, cast/forged and heat-pipe-assisted sinks, at board, module, pluggable-cage and chassis level. The operating-condition counterpart is PEAS utils.json#/$defs/heatsinkCooling, whose `thermalResistance` is the value this part's curve gives at the design air velocity and whose `part` names this record by URI.",
+    "$defs": {
+        "manufacturerInfo": {
+            "title": "heatsinkManufacturerInfo",
+            "allOf": [
+                {
+                    "$ref": "./utils.json#/$defs/manufacturerInfoBase"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "datasheetInfo": {
+                            "$ref": "#/$defs/datasheetInfo"
+                        }
+                    },
+                    "required": [
+                        "datasheetInfo"
+                    ]
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "datasheetInfo": {
+            "title": "heatsinkDatasheetInfo",
+            "description": "Everything read from the heatsink datasheet. Only `part` is required, so a partially sourced record still validates.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "part": {
+                    "$ref": "#/$defs/part"
+                },
+                "thermal": {
+                    "$ref": "#/$defs/thermal"
+                },
+                "mechanical": {
+                    "$ref": "#/$defs/mechanical"
+                },
+                "provenance": {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/provenance"
+                }
+            },
+            "required": [
+                "part"
+            ]
+        },
+        "part": {
+            "title": "heatsinkPart",
+            "allOf": [
+                {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/datasheetInfoPartBase"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "construction": {
+                            "$ref": "#/$defs/construction"
+                        },
+                        "mountingLevel": {
+                            "$ref": "#/$defs/mountingLevel"
+                        },
+                        "packageFit": {
+                            "$ref": "./utils.json#/$defs/packageFit"
+                        },
+                        "devicesPerHeatsink": {
+                            "description": "Number of packages the heatsink is designed to carry at once.",
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "naturalConvectionRating": {
+            "title": "naturalConvectionRating",
+            "description": "The single natural-convection thermal resistance a datasheet headlines, with the condition it is stated at. Natural-convection resistance falls as the temperature rise grows, so a figure without its condition cannot be compared with another part's.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "thermalResistance": {
+                    "description": "Sink-to-ambient (mounting surface to ambient) thermal resistance, in K/W.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "temperatureRise": {
+                    "description": "Mounting-surface temperature rise above ambient at which `thermalResistance` is stated, in K.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "powerDissipation": {
+                    "description": "Heat dissipated at which `thermalResistance` is stated, in W (when the datasheet gives a power rather than a rise).",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "orientation": {
+                    "description": "Fin orientation the rating applies to.",
+                    "type": "string",
+                    "enum": [
+                        "vertical",
+                        "horizontal",
+                        "any"
+                    ]
+                }
+            },
+            "required": [
+                "thermalResistance"
+            ]
+        },
+        "thermal": {
+            "title": "heatsinkThermal",
+            "description": "Thermal performance. Curves use the PEAS curve shape; their axes are fixed per field (stated in each description) and are SI.",
+            "allOf": [
+                {
+                    "$ref": "./utils.json#/$defs/thermalBase"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "naturalConvection": {
+                            "$ref": "#/$defs/naturalConvectionRating"
+                        },
+                        "temperatureRiseVsPower": {
+                            "description": "Natural convection: mounting-surface temperature rise above ambient (y, K) against heat dissipated (x, W).",
+                            "$ref": "https://psma.com/peas/utils.json#/$defs/curve"
+                        },
+                        "thermalResistanceVsAirVelocity": {
+                            "description": "Forced convection: sink-to-ambient thermal resistance (y, K/W) against approach air velocity (x, m/s). The x axis is the magnitude of PEAS forcedConvectionCooling.velocity, so a design reads its thermalResistance straight off this curve.",
+                            "$ref": "https://psma.com/peas/utils.json#/$defs/curve"
+                        },
+                        "pressureDropVsAirVelocity": {
+                            "description": "Forced convection: air-side pressure drop across the fins (y, Pa) against approach air velocity (x, m/s). Matched against a fan's pressureVsAirflow to find the operating point.",
+                            "$ref": "https://psma.com/peas/utils.json#/$defs/curve"
+                        }
+                    }
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "mechanical": {
+            "title": "heatsinkMechanical",
+            "description": "Body size (PEAS datasheetInfoMechanical: length along the extrusion / fin channels, width across, height = fin height above the mounting surface, all in m; weight in kg), material, finish and attachment.",
+            "allOf": [
+                {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/datasheetInfoMechanical"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "material": {
+                            "description": "Body material. Use the plain metal when the datasheet does not name the alloy.",
+                            "type": "string",
+                            "enum": [
+                                "aluminium",
+                                "aluminium1050",
+                                "aluminium3003",
+                                "aluminium5052",
+                                "aluminium6061",
+                                "aluminium6063",
+                                "aluminiumDieCast",
+                                "copper",
+                                "copperAluminium",
+                                "steel"
+                            ]
+                        },
+                        "materialThickness": {
+                            "description": "Sheet or base thickness of the body, in m.",
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                        },
+                        "finish": {
+                            "description": "Surface finish.",
+                            "type": "string",
+                            "enum": [
+                                "unfinished",
+                                "blackAnodized",
+                                "clearAnodized",
+                                "colourAnodized",
+                                "chromateConversion",
+                                "nickelPlated",
+                                "tinPlated",
+                                "powderCoated",
+                                "painted"
+                            ]
+                        },
+                        "finCount": {
+                            "description": "Number of fins or pins.",
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "attachment": {
+                            "$ref": "#/$defs/attachment"
+                        },
+                        "solderTabCount": {
+                            "description": "Number of solderable board-mounting tabs or pins (0 when the part has none).",
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "mountingHoleDiameter": {
+                            "description": "Diameter of the device mounting hole, in m.",
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                        }
+                    }
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "construction": {
+            "title": "heatsinkConstruction",
+            "description": "How the fin body is made.",
+            "type": "string",
+            "enum": [
+                "extruded",
+                "stamped",
+                "bondedFin",
+                "foldedFin",
+                "skivedFin",
+                "pinFin",
+                "castOrForged",
+                "machined",
+                "heatPipeAssisted",
+                "vaporChamber"
+            ]
+        },
+        "mountingLevel": {
+            "title": "heatsinkMountingLevel",
+            "description": "What the heatsink is designed to sit on: a discrete package on a board, a BGA/IC, a power module or DC-DC brick, a pluggable-module cage (SFP/QSFP/XFP), an LED, or a chassis wall.",
+            "type": "string",
+            "enum": [
+                "boardLevel",
+                "icOrBga",
+                "powerModule",
+                "pluggableModule",
+                "led",
+                "chassis"
+            ]
+        },
+        "attachment": {
+            "title": "heatsinkAttachment",
+            "description": "How the component is held to the heatsink and/or the heatsink to the board or module.",
+            "type": "array",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "screwOrBolt",
+                    "clip",
+                    "pushPin",
+                    "adhesiveTape",
+                    "epoxy",
+                    "solderTab",
+                    "threadedStud",
+                    "pressFit"
+                ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+        }
+    }
+}

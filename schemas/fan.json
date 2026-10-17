@@ -1,0 +1,352 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://psma.com/tmas/fan.json",
+    "$comment": "SPDX-License-Identifier: MIT",
+    "title": "fan",
+    "description": "Fan family of TMAS: a motor-driven air mover (axial fan, centrifugal blower, crossflow fan, piezoelectric micro blower). The operating-condition counterpart is PEAS utils.json#/$defs/forcedConvectionCooling, whose `velocity` is the air velocity this fan delivers at the system operating point (where its pressureVsAirflow curve meets the heatsink's pressureDropVsAirVelocity) and whose `part` names this record by URI.",
+    "$defs": {
+        "manufacturerInfo": {
+            "title": "fanManufacturerInfo",
+            "allOf": [
+                {
+                    "$ref": "./utils.json#/$defs/manufacturerInfoBase"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "datasheetInfo": {
+                            "$ref": "#/$defs/datasheetInfo"
+                        }
+                    },
+                    "required": [
+                        "datasheetInfo"
+                    ]
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "datasheetInfo": {
+            "title": "fanDatasheetInfo",
+            "description": "Everything read from the fan datasheet. Only `part` is required, so a partially sourced record still validates.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "part": {
+                    "$ref": "#/$defs/part"
+                },
+                "electrical": {
+                    "$ref": "#/$defs/electrical"
+                },
+                "performance": {
+                    "$ref": "#/$defs/performance"
+                },
+                "signals": {
+                    "$ref": "#/$defs/signals"
+                },
+                "reliability": {
+                    "$ref": "#/$defs/reliability"
+                },
+                "thermal": {
+                    "$ref": "#/$defs/thermal"
+                },
+                "mechanical": {
+                    "$ref": "#/$defs/mechanical"
+                },
+                "provenance": {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/provenance"
+                }
+            },
+            "required": [
+                "part"
+            ]
+        },
+        "fanType": {
+            "title": "fanType",
+            "description": "Air-moving principle. 'axial' = air moves parallel to the shaft; 'centrifugalBlower' = air turns 90 degrees through an impeller and scroll (higher pressure, lower flow); 'crossflow' = tangential fan; 'piezoBlower' = piezoelectric diaphragm micro blower with no rotating parts.",
+            "type": "string",
+            "enum": [
+                "axial",
+                "centrifugalBlower",
+                "crossflow",
+                "piezoBlower"
+            ]
+        },
+        "part": {
+            "title": "fanPart",
+            "allOf": [
+                {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/datasheetInfoPartBase"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "fanType": {
+                            "$ref": "#/$defs/fanType"
+                        },
+                        "bearing": {
+                            "description": "Bearing system. 'ball' when the datasheet says only ball bearing; 'dualBall' only when it states two ball bearings.",
+                            "type": "string",
+                            "enum": [
+                                "sleeve",
+                                "ball",
+                                "dualBall",
+                                "fluidDynamic",
+                                "hydraulic",
+                                "magneticLevitation",
+                                "none"
+                            ]
+                        },
+                        "motor": {
+                            "description": "Motor type: brushless DC (with its pole count in `motorPoles`), AC shaded-pole, or EC (electronically commutated, AC mains-fed).",
+                            "type": "string",
+                            "enum": [
+                                "brushlessDc",
+                                "acShadedPole",
+                                "ec",
+                                "piezoelectric"
+                            ]
+                        },
+                        "motorPoles": {
+                            "description": "Number of motor poles, dimensionless.",
+                            "type": "integer",
+                            "minimum": 2
+                        },
+                        "rotation": {
+                            "description": "Impeller rotation viewed from the front (inlet side) of the fan blade.",
+                            "type": "string",
+                            "enum": [
+                                "clockwise",
+                                "counterClockwise"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "electrical": {
+            "title": "fanElectrical",
+            "description": "Supply side. Voltages and currents are dimensionWithTolerance so the datasheet's min/typ/max columns keep their sense: `voltage` minimum/nominal/maximum = operating range low / rated / range high; `current` and `power` nominal = typical, maximum = maximum.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "supplyType": {
+                    "type": "string",
+                    "enum": [
+                        "dc",
+                        "ac"
+                    ]
+                },
+                "voltage": {
+                    "description": "Supply voltage, in V (RMS for AC).",
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/dimensionWithTolerance"
+                },
+                "supplyFrequency": {
+                    "description": "AC supply frequency, in Hz.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "startingVoltage": {
+                    "description": "Lowest supply voltage at which the fan starts from rest, in V.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "current": {
+                    "description": "Input current at rated voltage, in A.",
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/dimensionWithTolerance"
+                },
+                "power": {
+                    "description": "Input power at rated voltage, in W.",
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/dimensionWithTolerance"
+                },
+                "insulationResistance": {
+                    "description": "Insulation resistance between frame and supply terminal, in ohm (minimum unless stated).",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "dielectricWithstandVoltage": {
+                    "description": "Test voltage the frame-to-terminal insulation withstands, in V (RMS when AC). Test duration and leakage limit go in provenance verificationMethod.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                }
+            },
+            "dependentRequired": {
+                "supplyFrequency": [
+                    "supplyType"
+                ]
+            }
+        },
+        "performance": {
+            "title": "fanPerformance",
+            "description": "Air-side performance at rated voltage, SI except speed and noise: airflow in m^3/s (CFM x 4.719474e-4), pressure in Pa (inH2O x 249.0889, mmH2O x 9.80665), speed in rpm (a documented non-SI exception, kept because no datasheet states rad/s; the other is reliability.lifeExpectancy in hours), noise in dBA (the workspace's documented acoustic exception).",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "speed": {
+                    "description": "Rotational speed at rated voltage, in rpm.",
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/dimensionWithTolerance"
+                },
+                "maximumAirflow": {
+                    "description": "Free-air airflow (at zero static pressure), in m^3/s.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "maximumStaticPressure": {
+                    "description": "Static pressure at zero airflow (shut-off), in Pa.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "pressureVsAirflow": {
+                    "description": "P-Q curve: static pressure (y, Pa) against airflow (x, m^3/s) at rated voltage. Its endpoints should match maximumStaticPressure and maximumAirflow.",
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/curve"
+                },
+                "acousticNoise": {
+                    "description": "Sound pressure level, in dBA (nominal = typical, maximum = maximum).",
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/dimensionWithTolerance"
+                },
+                "acousticNoiseDistance": {
+                    "description": "Microphone distance at which `acousticNoise` is stated, in m.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                }
+            },
+            "dependentRequired": {
+                "acousticNoiseDistance": [
+                    "acousticNoise"
+                ]
+            }
+        },
+        "signals": {
+            "title": "fanSignals",
+            "description": "Feedback, control and protection features.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "tachometer": {
+                    "description": "True when a speed (tach / frequency-generator) output is provided.",
+                    "type": "boolean"
+                },
+                "pulsesPerRevolution": {
+                    "description": "Tachometer pulses per revolution, dimensionless.",
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "pwmControl": {
+                    "description": "True when a PWM speed-control input is provided.",
+                    "type": "boolean"
+                },
+                "pwmFrequency": {
+                    "description": "Recommended PWM control frequency, in Hz.",
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/dimensionWithTolerance"
+                },
+                "lockedRotorAlarm": {
+                    "description": "True when a locked-rotor / alarm output is provided.",
+                    "type": "boolean"
+                },
+                "lockedRotorProtection": {
+                    "description": "What the drive does when the rotor locks.",
+                    "type": "string",
+                    "enum": [
+                        "none",
+                        "autoRestart",
+                        "latch"
+                    ]
+                },
+                "reversePolarityProtection": {
+                    "type": "boolean"
+                }
+            },
+            "dependentRequired": {
+                "pulsesPerRevolution": [
+                    "tachometer"
+                ],
+                "pwmFrequency": [
+                    "pwmControl"
+                ]
+            }
+        },
+        "reliability": {
+            "title": "fanReliability",
+            "description": "Bearing life. In hours, following PEAS datasheetInfoLifetime (the workspace convention for lifetimes).",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "lifeExpectancy": {
+                    "description": "Rated life, in hours.",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "lifeTemperature": {
+                    "description": "Ambient temperature at which `lifeExpectancy` is stated, in degrees Celsius.",
+                    "type": "number"
+                },
+                "lifeCriterion": {
+                    "description": "Survival definition of `lifeExpectancy`: L10 (90 % survive), L50 / MTTF (50 %), MTBF, or notStated when the datasheet gives a life figure without one.",
+                    "type": "string",
+                    "enum": [
+                        "L10",
+                        "L50",
+                        "MTTF",
+                        "MTBF",
+                        "notStated"
+                    ]
+                }
+            },
+            "dependentRequired": {
+                "lifeTemperature": [
+                    "lifeExpectancy"
+                ],
+                "lifeCriterion": [
+                    "lifeExpectancy"
+                ]
+            }
+        },
+        "thermal": {
+            "title": "fanThermal",
+            "allOf": [
+                {
+                    "$ref": "./utils.json#/$defs/thermalBase"
+                }
+            ],
+            "unevaluatedProperties": false
+        },
+        "mechanical": {
+            "title": "fanMechanical",
+            "description": "Frame size (PEAS datasheetInfoMechanical: length x width = frame face, height = frame depth along the airflow, in m; weight in kg), frame material and leads.",
+            "allOf": [
+                {
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/datasheetInfoMechanical"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "frameMaterial": {
+                            "description": "Frame / housing material as the datasheet names it (e.g. 'PBT', 'PBT + 30% glass', 'aluminium die-cast').",
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "flammabilityRating": {
+                            "$ref": "./utils.json#/$defs/flammabilityRating"
+                        },
+                        "connection": {
+                            "description": "How the fan is wired.",
+                            "type": "string",
+                            "enum": [
+                                "leadWires",
+                                "connector",
+                                "terminals",
+                                "pcbPins"
+                            ]
+                        },
+                        "leadWireGauge": {
+                            "description": "Lead wire size, in AWG (dimensionless gauge number).",
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                }
+            ],
+            "unevaluatedProperties": false
+        }
+    }
+}
