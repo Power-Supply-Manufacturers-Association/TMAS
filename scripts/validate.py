@@ -28,7 +28,7 @@ from referencing.exceptions import Unresolvable
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PSMA = os.path.dirname(HERE)
-REPOS = ("PEAS", "MAS", "CAS", "SAS", "RAS", "CONAS", "CTAS", "AAS", "TDAS", "EMAS", "TMAS", "TAS", "CIAS", "COAS")
+REPOS = ("PEAS", "MAS", "CAS", "SAS", "RAS", "CONAS", "CTAS", "AAS", "TDAS", "EMAS", "TMAS", "FAS", "RFAS", "TAS", "CIAS", "COAS")
 TMAS_ID = "https://psma.com/tmas/TMAS.json"
 PEAS_ID = "https://psma.com/peas/peas.json"
 
