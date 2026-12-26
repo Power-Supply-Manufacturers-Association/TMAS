@@ -20,7 +20,7 @@ air velocity ft/min x 0.00508 = m/s.
 
 ## Structure
 
-A TMAS document is `{inputs, thermalManagement, outputs}` (`TMAS.json`). The part sits in
+A TMAS document is `{inputs, thermalManagement, outputs}` plus the optional PEAS `schemaVersion` (`TMAS.json`). The part sits in
 `thermalManagement` (`thermalManagement.json`), one object for every family, discriminated by a
 pinned `family` const inside it:
 
