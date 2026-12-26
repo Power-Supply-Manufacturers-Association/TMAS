@@ -45,8 +45,8 @@ The whole object is sealed with top-level `unevaluatedProperties: false`. A new 
 file plus one enum value and one `oneOf` branch here; PEAS needs no edit, because PEAS has ONE
 discriminator, `thermalManagement`, for the whole module.
 
-Each family's `manufacturerInfo` = the PEAS `manufacturerInfo` fields (by JSON pointer, in
-`utils.json#manufacturerInfoBase`) + `datasheetInfo` = `{part, <family blocks>, provenance}`.
+Each family's `manufacturerInfo` = the PEAS `manufacturerInfo` fields (`utils.json#manufacturerInfoBase`: all
+of them except `spiceModel` and `provenance`) + `datasheetInfo` = `{part, <family blocks>, provenance}`.
 Only `part` is required, so a partially sourced record validates; within `part` the heatsink
 accessory requires `kind`. Provenance is the PEAS `provenance` array.
 
@@ -164,7 +164,7 @@ means `https://psma.com/peas/utils.json#/$defs/x`.
 | `powerDissipation` |  | number | Heat dissipated at which `thermalResistance` is stated, in W (when the datasheet gives a power rather than a rise). |
 | `orientation` |  | string: `vertical`, `horizontal`, `any` | Fin orientation the rating applies to. |
 
-**thermal** (extends `utils.json#thermalBase`)
+**thermal** (extends `PEAS datasheetInfoThermal`: `operatingTemperature`, `storageTemperature`)
 
 | field | req | type | meaning |
 |---|---|---|---|
@@ -173,7 +173,7 @@ means `https://psma.com/peas/utils.json#/$defs/x`.
 | `thermalResistanceVsAirVelocity` |  | `PEAS curve` | Forced convection: sink-to-ambient thermal resistance (y, K/W) against approach air velocity (x, m/s). The x axis is the magnitude of PEAS forcedConvectionCooling.velocity, so a design reads its thermalResistance straight off this curve. |
 | `pressureDropVsAirVelocity` |  | `PEAS curve` | Forced convection: air-side pressure drop across the fins (y, Pa) against approach air velocity (x, m/s). Matched against a fan's pressureVsAirflow to find the operating point. |
 
-**mechanical** (extends `PEAS datasheetInfoMechanical`)
+**mechanical** (extends `PEAS datasheetInfoMechanical`, which includes `pinout` and `landPattern`)
 
 | field | req | type | meaning |
 |---|---|---|---|
@@ -229,7 +229,7 @@ means `https://psma.com/peas/utils.json#/$defs/x`.
 | `package` | yes | string | Package the figure is measured on, as the datasheet names it (e.g. 'TO-220'). |
 | `thermalResistanceVsPressure` | yes | `PEAS curve` | Thermal resistance (y, K/W) against mounting pressure (x, Pa). |
 
-**thermal** (extends `utils.json#thermalBase`)
+**thermal** (extends `PEAS datasheetInfoThermal`: `operatingTemperature`, `storageTemperature`)
 
 | field | req | type | meaning |
 |---|---|---|---|
@@ -249,7 +249,7 @@ means `https://psma.com/peas/utils.json#/$defs/x`.
 | `dielectricConstantFrequency` |  | number | Frequency at which `dielectricConstant` is stated, in Hz. |
 | `volumeResistivity` |  | number | Volume resistivity, in ohm m. |
 
-**mechanical** (extends `PEAS datasheetInfoMechanical`)
+**mechanical** (extends `PEAS datasheetInfoMechanical`, which includes `pinout` and `landPattern`)
 
 | field | req | type | meaning |
 |---|---|---|---|
@@ -342,7 +342,7 @@ means `https://psma.com/peas/utils.json#/$defs/x`.
 | `lifeTemperature` |  | number | Ambient temperature at which `lifeExpectancy` is stated, in degrees Celsius. |
 | `lifeCriterion` |  | string: `L10`, `L50`, `MTTF`, `MTBF`, `notStated` | Survival definition of `lifeExpectancy`: L10 (90 % survive), L50 / MTTF (50 %), MTBF, or notStated when the datasheet gives a life figure without one. |
 
-**mechanical** (extends `PEAS datasheetInfoMechanical`)
+**mechanical** (extends `PEAS datasheetInfoMechanical`, which includes `pinout` and `landPattern`)
 
 | field | req | type | meaning |
 |---|---|---|---|
@@ -395,7 +395,7 @@ means `https://psma.com/peas/utils.json#/$defs/x`.
 | `quantity` |  | integer | How many of this item the kit holds, when the source states it. |
 | `material` |  | string | The item's material as the source names it (e.g. 'foam' for a foam insulator), free text because kit listings use trade names. |
 
-**mechanical** (extends `PEAS datasheetInfoMechanical`)
+**mechanical** (extends `PEAS datasheetInfoMechanical`, which includes `pinout` and `landPattern`)
 
 | field | req | type | meaning |
 |---|---|---|---|
@@ -408,24 +408,11 @@ means `https://psma.com/peas/utils.json#/$defs/x`.
 **family**
 : `heatsink`, `thermalInterfaceMaterial`, `fan`, `heatsinkAccessory`
 
-**manufacturerInfoBase**
+**manufacturerInfoBase** (extends `PEAS manufacturerInfo`)
 
-| field | req | type | meaning |
-|---|---|---|---|
-| `name` | yes | `PEAS manufacturerInfo/properties/name` |  |
-| `reference` |  | `PEAS manufacturerInfo/properties/reference` |  |
-| `status` |  | `PEAS manufacturerInfo/properties/status` |  |
-| `description` |  | `PEAS manufacturerInfo/properties/description` |  |
-| `orderCode` |  | `PEAS manufacturerInfo/properties/orderCode` |  |
-| `datasheetUrl` |  | `PEAS manufacturerInfo/properties/datasheetUrl` |  |
-| `family` |  | `PEAS manufacturerInfo/properties/family` |  |
-| `series` |  | `PEAS manufacturerInfo/properties/series` |  |
-
-**thermalBase** (extends `PEAS datasheetInfoThermal`)
-
-| field | req | type | meaning |
-|---|---|---|---|
-| `storageTemperature` |  | `PEAS dimensionWithTolerance` | Non-operating storage temperature range, in degrees Celsius. |
+Every PEAS `manufacturerInfo` field (`name` required) except `spiceModel` and `provenance`, which are
+rejected: the trail of a record is `datasheetInfo.provenance`. Open; each family adds `datasheetInfo` and
+seals the result.
 
 **hardness**
 

@@ -72,6 +72,55 @@ def report(label, validator, inst):
     return len(errs)
 
 
+# (family schema, the part keys that family requires beyond partNumber)
+FAMILY_SCHEMAS = (
+    ("https://psma.com/tmas/heatsink.json", {}),
+    ("https://psma.com/tmas/thermalInterfaceMaterial.json", {}),
+    ("https://psma.com/tmas/fan.json", {}),
+    ("https://psma.com/tmas/heatsinkAccessory.json", {"kind": "clip"}),
+)
+
+
+def check_shared_bases(registry):
+    """The PEAS bases every family composes: their keys are accepted, unknown and forbidden keys are not."""
+    errors = 0
+    for schema_id, disc in FAMILY_SCHEMAS:
+        v = Draft202012Validator({"$ref": schema_id + "#/$defs/manufacturerInfo"}, registry=registry)
+        part = {"partNumber": "X1", **disc}
+
+        def doc(mi=None, **blocks):
+            return {"name": "Maker", **(mi or {}), "datasheetInfo": {"part": part, **blocks}}
+
+        name = schema_id.rsplit("/", 1)[1]
+        rng = {"minimum": -40, "maximum": 85}
+        good = [
+            ("bare part", doc()),
+            ("manufacturerInfo keys", doc({"reference": "X1", "family": "F", "series": "S", "status": "production"})),
+            ("storage temperature", doc(thermal={"operatingTemperature": rng, "storageTemperature": rng})),
+            ("AEC qualification", {"name": "Maker", "datasheetInfo": {
+                "part": {**part, "aecQualification": {"standard": "Q200", "grade": 1}}}}),
+        ]
+        bad = [
+            ("unknown manufacturerInfo key", doc({"notAKey": 1})),
+            ("manufacturerInfo.provenance", doc({"provenance": [{"source": "datasheet"}]})),
+            ("manufacturerInfo.spiceModel", doc({"spiceModel": {}})),
+            ("unknown part key", {"name": "Maker", "datasheetInfo": {"part": {**part, "notAKey": 1}}}),
+            ("AEC without its standard", {"name": "Maker", "datasheetInfo": {
+                "part": {**part, "aecQualification": {"grade": 1}}}}),
+            ("unknown thermal key", doc(thermal={"notAKey": 1})),
+            ("unknown mechanical key", doc(mechanical={"notAKey": 1})),
+        ]
+        for label, inst in good:
+            errors += report(f"{name}: {label}", v, inst)
+        for label, inst in bad:
+            if v.is_valid(inst):
+                errors += 1
+                print(f"\nFAIL {name}: {label}: accepted, must be rejected")
+            else:
+                print(f"  OK (rejected): {name}: {label}")
+    return errors
+
+
 def main():
     registry = load_all()
     errors = 0
@@ -154,6 +203,9 @@ def main():
     else:
         errors += report("usage: SAS document whose heatsinkCooling names TMAS parts", sas, snip["sasDocument"])
         errors += report("usage: the same component in a CIAS brick", cias, snip["ciasBrick"])
+
+    # shared PEAS bases
+    errors += check_shared_bases(registry)
 
     print("\n" + ("PASS" if errors == 0 else f"FAIL ({errors} errors)"))
     sys.exit(1 if errors else 0)

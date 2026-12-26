@@ -202,7 +202,7 @@
             "description": "Operating and storage temperature ranges, in degrees Celsius. An accessory has no thermal performance figure.",
             "allOf": [
                 {
-                    "$ref": "./utils.json#/$defs/thermalBase"
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/datasheetInfoThermal"
                 }
             ],
             "unevaluatedProperties": false

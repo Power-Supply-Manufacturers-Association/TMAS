@@ -18,54 +18,19 @@
         },
         "manufacturerInfoBase": {
             "title": "thermalManagementManufacturerInfoBase",
-            "description": "The PEAS manufacturerInfo fields, by JSON pointer. Open base: each family composes it with its own datasheetInfo by allOf and seals the result once with unevaluatedProperties:false.",
-            "type": "object",
-            "properties": {
-                "name": {
-                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/name"
-                },
-                "reference": {
-                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/reference"
-                },
-                "status": {
-                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/status"
-                },
-                "description": {
-                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/description"
-                },
-                "orderCode": {
-                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/orderCode"
-                },
-                "orderableCodes": {
-                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/orderableCodes"
-                },
-                "datasheetUrl": {
-                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/datasheetUrl"
-                },
-                "family": {
-                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/family"
-                },
-                "series": {
-                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo/properties/series"
-                }
-            },
-            "required": [
-                "name"
-            ]
-        },
-        "thermalBase": {
-            "title": "thermalManagementThermalBase",
-            "description": "Operating temperature (PEAS datasheetInfoThermal) plus storage temperature, both in degrees Celsius. Open base, sealed by each family.",
+            "description": "PEAS manufacturerInfo without two of its keys: `provenance`, because the trail of a record is datasheetInfo.provenance, and `spiceModel`, which this module does not carry. Open base: each family composes it with its own datasheetInfo by allOf and seals the result once with unevaluatedProperties:false.",
             "allOf": [
                 {
-                    "$ref": "https://psma.com/peas/utils.json#/$defs/datasheetInfoThermal"
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/manufacturerInfo"
                 },
                 {
                     "type": "object",
                     "properties": {
-                        "storageTemperature": {
-                            "description": "Non-operating storage temperature range, in degrees Celsius.",
-                            "$ref": "https://psma.com/peas/utils.json#/$defs/dimensionWithTolerance"
+                        "provenance": {
+                            "not": {}
+                        },
+                        "spiceModel": {
+                            "not": {}
                         }
                     }
                 }

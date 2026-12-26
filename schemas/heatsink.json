@@ -116,7 +116,7 @@
             "description": "Thermal performance. Curves use the PEAS curve shape; their axes are fixed per field (stated in each description) and are SI.",
             "allOf": [
                 {
-                    "$ref": "./utils.json#/$defs/thermalBase"
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/datasheetInfoThermal"
                 },
                 {
                     "type": "object",

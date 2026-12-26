@@ -16,7 +16,7 @@ schemas/
   thermalInterfaceMaterial.json   family
   fan.json                        family
   heatsinkAccessory.json          family (clips, hooks, push pins, base supports, kits, tools)
-  utils.json                      family enum, manufacturerInfoBase, thermalBase, packageFit, hardness, flammabilityRating
+  utils.json                      family enum, manufacturerInfoBase, packageFit, hardness, flammabilityRating
   inputs.json                     designRequirements + operating points
   inputs/designRequirements.json  PEAS designRequirementsBase + family + per-family requirement sub-object
   outputs.json                    heatsinkTemperature / interface / fanOperatingPoint (PEAS outputBase)

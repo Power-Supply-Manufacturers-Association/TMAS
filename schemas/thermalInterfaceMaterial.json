@@ -147,7 +147,7 @@
             "title": "thermalInterfaceMaterialThermal",
             "allOf": [
                 {
-                    "$ref": "./utils.json#/$defs/thermalBase"
+                    "$ref": "https://psma.com/peas/utils.json#/$defs/datasheetInfoThermal"
                 },
                 {
                     "type": "object",
